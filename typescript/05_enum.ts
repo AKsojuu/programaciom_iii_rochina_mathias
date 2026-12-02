@@ -17,6 +17,8 @@ enum Estado {
 const estadoActual: Estado = Estado.Activo;
 console.log("Estado actual:", estadoActual);
 
+
+
 console.log("Uniones en TypeScript");
 type ID = number | string;
 
@@ -39,3 +41,7 @@ console.log("Direccion 1:", direccion1);
 
 const direccion2: Direccion = "Este";
 console.log("Direccion 2:", direccion2);
+
+type Dado = 1|2|3|4|5|6;
+const dado:Dado=4;
+console.log("Dado:", dado);
