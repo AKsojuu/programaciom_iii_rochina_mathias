@@ -77,3 +77,35 @@ const estadoActual: EstadoVuelo = {
 
 const mensajeEstado: string = evaluarEstadoVuelo(estadoActual);
 console.log(mensajeEstado);
+
+let energiaMazinger: number =7000;
+let energiaInstituto: number = 5000;
+const capacidadMaxima: number = 10000;
+const reservaInstituto: number = 1000;
+
+function recargaMazinger(cantidadSolicitada: number):void {
+    if(!Number.isInteger(cantidadSolicitada) || cantidadSolicitada <= 0){
+        console.log("Cantidad solicitada inválida. Debe ser un número entero positivo.");
+        return;
+    }else{
+        const espacioDisponible: number = capacidadMaxima - energiaMazinger;
+        if(cantidadSolicitada > espacioDisponible){
+            console.log(`No se puede recargar. La cantidad solicitada excede la capacidad máxima de Mazinger. Espacio disponible: ${espacioDisponible} kWh`);
+            return;
+        }
+        else if(energiaInstituto - cantidadSolicitada < reservaInstituto){
+            console.log("No se puede recargar. La cantidad solicitada dejaría al instituto por debajo de la reserva mínima.");
+            return;
+        }else{
+            energiaMazinger += cantidadSolicitada;
+            energiaInstituto -= cantidadSolicitada;
+            console.log(`Recarga exitosa. Energía de Mazinger: ${energiaMazinger} kWh, Energía del Instituto: ${energiaInstituto} kWh`);
+        }
+        console.log(`energia de mazinger: ${energiaMazinger} kWh`);
+    }
+}
+
+recargaMazinger(2000);
+recargaMazinger(4000);
+
+console.table({energiaMazinger, energiaInstituto});
