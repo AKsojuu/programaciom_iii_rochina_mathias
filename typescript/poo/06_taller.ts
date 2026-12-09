@@ -163,3 +163,4 @@ const mayorFactura = facturas.reduce((mayor, actual) => {
 
 console.log("Facturas con Mayor Monto Placa:",mayorFactura.placa, "Marca:", mayorFactura.marca);
 console.log("Facturas con Mayor Monto Placa:",objetoMayor.placa, "Marca:", objetoMayor.marca);
+
